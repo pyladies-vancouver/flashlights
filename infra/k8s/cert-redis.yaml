@@ -22,7 +22,7 @@ spec:
   - vancouver-flashlights.redis
   - vancouver-flashlights.redis.svc
   - vancouver-flashlights.redis.svc.cluster.local
-  - vancuver-flashlights-0
+  - vancouver-flashlights-0
   - vancouver-flashlights-0.redis
   - vancouver-flashlights-0.redis.svc
   - vancouver-flashlights-0.redis.svc.cluster.local
