@@ -80,9 +80,9 @@
       "description": "One line about the community.",
       "value": "Free monthly Python meetups in Vancouver: talk nights, code jams and workshops. Newcomers welcome."
     },
-    "BRAND_PRESET": {
-      "description": "The accent colour.",
-      "value": "raspberry"
+    "BRAND_PRIMARY": {
+      "description": "The accent colour: a custom pink in place of a preset.",
+      "value": "#e83e8c"
     },
     "SITE_LOGO": {
       "description": "Served by the instance from the app's static files.",
