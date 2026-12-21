@@ -1,7 +1,7 @@
 # Runbook: PyLadies Vancouver's instance
 
 The instance runs on Heroku from this repository's image, under
-`vancouver.flashlights.app`, with mail through Mailgun and uploads in an
+`flashlights.vancouver.pyladies.com`, with mail through Mailgun and uploads in an
 S3-compatible bucket. The core's [deployment guide](https://docs.flashlights.app/0.5.1/developer/deployment/)
 has the general case; this page is what is specific to PyLadies Vancouver.
 
@@ -21,15 +21,15 @@ has the general case; this page is what is specific to PyLadies Vancouver.
    boot fails at once, naming each missing variable, until every required
    one is set.
 2. Set the secrets the platform cannot generate: `FERNET_KEY`, `EMAIL_URL`
-   (the Mailgun SMTP credentials for `mail.flashlights.app`), and the four
+   (the Mailgun SMTP credentials for `vancouver.pyladies.com`), and the four
    bucket variables.
 3. Push, or connect the GitHub repository and deploy `main`. The release
    step runs `createcachetable` and `migrate` before the dynos take traffic.
    An app created by hand then needs `heroku ps:scale web=1 worker=1`; the
    button scales both from `app.json`.
-4. Add the custom domain: `heroku domains:add vancouver.flashlights.app`, then the
+4. Add the custom domain: `heroku domains:add flashlights.vancouver.pyladies.com`, then the
    DNS record it prints, then `heroku certs:auto:enable`.
-5. On the instance: `heroku run python manage.py set_site_domain vancouver.flashlights.app`,
+5. On the instance: `heroku run python manage.py set_site_domain flashlights.vancouver.pyladies.com`,
    then create the first organiser account and give it the Organizers team
    (the core's [getting started guide](https://docs.flashlights.app/0.5.1/user/get_started/)).
 
@@ -59,5 +59,5 @@ the database from the add-on's backup first.
 | Logs | `heroku logs --tail --dyno web` (or `worker`, `release`) |
 | Database | the Postgres add-on; `heroku pg:backups:capture` before a risky migration |
 | Uploads | the bucket named by `AWS_STORAGE_BUCKET_NAME` |
-| Outgoing mail | the Mailgun logs for `mail.flashlights.app` |
+| Outgoing mail | the Mailgun logs for `vancouver.pyladies.com` |
 | Errors | Sentry, when `SENTRY_SDK_DSN` is set (it sends no personal data unless `SENTRY_SEND_DEFAULT_PII` is on) |

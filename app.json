@@ -34,7 +34,7 @@
     },
     "DJANGO_ALLOWED_HOSTS": {
       "description": "The hostnames the portal answers on, comma-separated (the app's host, then the custom domain).",
-      "value": ".herokuapp.com,vancouver.flashlights.app"
+      "value": ".herokuapp.com,flashlights.vancouver.pyladies.com"
     },
     "FERNET_KEY": {
       "description": "Key for fields encrypted at rest. Generate one: python -c \"from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())\"",
@@ -46,7 +46,7 @@
     },
     "DJANGO_DEFAULT_FROM_EMAIL": {
       "description": "The address the portal's email comes from.",
-      "value": "PyLadies Vancouver <noreply@mail.flashlights.app>"
+      "value": "PyLadies Vancouver <noreply@vancouver.pyladies.com>"
     },
     "USE_OBJECT_STORAGE": {
       "description": "Uploads go to an S3-compatible bucket.",
@@ -86,11 +86,11 @@
     },
     "SITE_LOGO": {
       "description": "Served by the instance from the app's static files.",
-      "value": "https://vancouver.flashlights.app/static/flashlights_vancouver/logo.png"
+      "value": "https://flashlights.vancouver.pyladies.com/static/flashlights_vancouver/logo.png"
     },
     "SITE_OG_IMAGE": {
       "description": "Served by the instance from the app's static files.",
-      "value": "https://vancouver.flashlights.app/static/flashlights_vancouver/share.png"
+      "value": "https://flashlights.vancouver.pyladies.com/static/flashlights_vancouver/share.png"
     },
     "VOLUNTEERING_ENABLED": {
       "description": "false hides the Volunteer hub.",
