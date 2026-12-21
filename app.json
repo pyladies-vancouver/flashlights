@@ -78,7 +78,7 @@
     },
     "SITE_DESCRIPTION": {
       "description": "One line about the community.",
-      "value": "Free monthly Python meetups in Vancouver: talk nights, code jams and workshops. Newcomers welcome."
+      "value": "PyLadies Vancouver is a Python programming group for women in the Vancouver area. We welcome people who have never programmed before, experienced programmers, and everyone in between."
     },
     "BRAND_PRIMARY": {
       "description": "The accent colour: a custom pink in place of a preset.",
