@@ -320,10 +320,11 @@ def _presenter(edition, name, liaison):
     return presenter
 
 
-def _onboard(presenter, inviter):
-    invitation = presenter.invitations.first()
+def _onboard(presenter, session, inviter):
+    invitation = presenter.invitations.filter(session=session).first()
     if invitation is None:
         invitation = presenter.invitations.create(
+            session=session,
             message_md="We would love to have you speak at PyLadies Vancouver.",
             invited_by=inviter,
         )
@@ -370,7 +371,7 @@ def _program(edition, items, liaison):
                     "order": order,
                 },
             )
-            _onboard(presenter, liaison)
+            _onboard(presenter, session, liaison)
         confirm_session_if_ready(session)
         hour, minute = (int(part) for part in start.split(":"))
         start_utc = datetime.combine(day, time(hour, minute), VANCOUVER).astimezone(UTC)
