@@ -13,6 +13,7 @@ from django.core.management import call_command
 from django.test import override_settings
 
 from portal.models import Conference
+from speakers.models import ChecklistItem, Session
 
 COMMUNITY = Path("/community")
 PRESET = COMMUNITY / "presets/vancouver"
@@ -33,6 +34,10 @@ def test_the_preset_loads():
     with override_settings(DEBUG=True):
         call_command("load_preset", str(PRESET))
     assert Conference.objects.exists()
+    on_schedule = Session.objects.filter(slot__isnull=False)
+    assert on_schedule.exists()
+    assert not on_schedule.exclude(status="PUBLISHED").exists()
+    assert ChecklistItem.objects.exists()
 
 
 def test_the_procfile_and_heroku_yml_run_the_same_processes():
